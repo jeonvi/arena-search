@@ -1,0 +1,12 @@
+[
+  {"question": "как открыть файл", "correct": "Built-in Functions"},
+  {"question": "как создать список", "correct": "Data Structures"},
+  {"question": "что такое класс", "correct": "Classes"},
+  {"question": "как обрабатывать ошибки", "correct": "Errors and Exceptions"},
+  {"question": "как импортировать модуль", "correct": "Modules"},
+  {"question": "как сделать цикл for", "correct": "More Control Flow Tools"},
+  {"question": "как форматировать строки", "correct": "String Formatting"},
+  {"question": "как читать файл", "correct": "Reading and Writing Files"},
+  {"question": "что такое словарь", "correct": "Data Structures"},
+  {"question": "как работать с датой и временем", "correct": "datetime"}
+]
