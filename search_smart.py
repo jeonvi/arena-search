@@ -4,8 +4,8 @@ from bs4 import BeautifulSoup
 from sentence_transformers import SentenceTransformer
 import numpy as np
 
-DOCS_DIR = "/Users/vikagukasan/Desktop/project_clear/docs"
-VECTORS_PATH = "/Users/vikagukasan/Desktop/project_clear/vectors.npy"
+DOCS_DIR = "docs"
+VECTORS_PATH = "vectors.npy"
 
 LIMIT = 20000
 
@@ -31,7 +31,7 @@ for root, dirs, files in os.walk(DOCS_DIR):
         for p in soup.find_all(['p', 'li', 'h1', 'h2', 'h3']):
             text = p.get_text(separator=" ", strip=True)
             if len(text) > 40:
-                all_chunks.append({"text": text, "title": title})
+                all_chunks.append({"text": text, "title": title, "url": path})
 
 print(f"   Найдено абзацев: {len(all_chunks)}")
 print(f"   Для умного поиска берём: {LIMIT} абзацев")
@@ -59,4 +59,4 @@ def search(question, top=5):
     q_norm = np.linalg.norm(q)
     scores = np.dot(vectors, q) / (norms * q_norm + 1e-9)
     ids = scores.argsort()[-top:][::-1]
-    return [smart_chunks[i] for i in ids]
+    return [(smart_chunks[i], float(scores[i])) for i in ids]
