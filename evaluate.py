@@ -2,8 +2,7 @@ import json
 from search_smart import search as smart_search, all_chunks
 from rank_bm25 import BM25Okapi
 
-with open("/Users/vikagukasan/Desktop/project_clear/eval_questions.json", "r", encoding="utf-8") as f:
-    tests = json.load(f)
+with open("eval_questions.json", "r", encoding="utf-8") as f:
 
 print("Готовим простой поиск...")
 tokenized = [c["text"].lower().split() for c in all_chunks]
@@ -17,7 +16,7 @@ def simple_search(q, top=5):
 def calc(search_func, name):
     hits = 0
     for t in tests:
-        titles = [r["title"].lower() for r in search_func(t["question"])]
+        titles = [(r[0]["title"] if isinstance(r, tuple) else r["title"]).lower() for r in search_func(t["question"])]
         main_word = t["correct"].lower().split()[0]
         if any(main_word in title for title in titles):
             hits += 1
